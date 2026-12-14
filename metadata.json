@@ -1,0 +1,6 @@
+{
+  "name": "Neo Dental – Dental Care",
+  "description": "Modern restorative, cosmetic, and preventive dental care at Neo Dental. Explore treatments, meet our clinicians, read oral health insights, and book a demo appointment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

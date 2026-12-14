@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cobalt: #1749D1;
+  --color-cobalt-dark: #1138A6;
+  --color-soft-white: #F7F9FC;
+  --color-charcoal: #20232B;
+  --color-soft-orange: #FF8959;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F7F9FC;
+    color: #20232B;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #1749D1;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes neo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: neo-marquee 34s linear infinite;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: neo-marquee 26s linear infinite;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-group:hover .marquee-track-slow,
+.marquee-group:focus-within .marquee-track,
+.marquee-group:focus-within .marquee-track-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-slow {
+    animation: none;
+  }
+}
